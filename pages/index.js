@@ -36,16 +36,16 @@ const DESTINATIONS = {
 
 const AXES = [
   { key: "natureCity", question: "自然派？　都会派？",
-    left: { label: "Nature", icon: "🌲", grad: "linear-gradient(160deg,#4E6B52,#22301F)", desc: "自然に近い場所で過ごす" },
-    right: { label: "City vibes", icon: "🏙️", grad: "linear-gradient(160deg,#2E4A50,#0F1E20)", desc: "夜景・繁華街・利便性" } },
+    left: { label: "Nature", icon: "🌲", grad: "linear-gradient(160deg,#4E6B52,#22301F)", img: "https://images.unsplash.com/photo-1575307466001-43fd6a3cfb72?auto=format&fit=crop&w=800&q=80", desc: "自然に近い場所で過ごす" },
+    right: { label: "City vibes", icon: "🏙️", grad: "linear-gradient(160deg,#2E4A50,#0F1E20)", img: "https://images.unsplash.com/photo-1628652463675-0fdec7294acd?auto=format&fit=crop&w=800&q=80", desc: "夜景・繁華街・利便性" } },
   { key: "cozyLively", question: "こもって寛ぐ？　賑やかに過ごす？",
-    left: { label: "Cozy / Relax", icon: "🕯️", grad: "linear-gradient(160deg,#7A4A50,#3A2226)", desc: "静かに、のんびり" },
-    right: { label: "Lively", icon: "⚡", grad: "linear-gradient(160deg,#E2664B,#7A3324)", desc: "賑やか、エネルギッシュ" } },
+    left: { label: "Cozy / Relax", icon: "🕯️", grad: "linear-gradient(160deg,#7A4A50,#3A2226)", img: "https://images.unsplash.com/photo-1777895868494-4e01af8487b6?auto=format&fit=crop&w=800&q=80", desc: "静かに、のんびり" },
+    right: { label: "Lively", icon: "⚡", grad: "linear-gradient(160deg,#E2664B,#7A3324)", img: "https://images.unsplash.com/photo-1758272133406-159ba07499dc?auto=format&fit=crop&w=800&q=80", desc: "賑やか、エネルギッシュ" } },
   { key: "fineGuesthouse", question: "プライベート重視？　交流重視？",
-    left: { label: "Fine hotel", icon: "🛎️", grad: "linear-gradient(160deg,#3A3A5A,#1A1A2E)", desc: "上質でプライベートな滞在" },
-    right: { label: "Guesthouse", icon: "👋", grad: "linear-gradient(160deg,#8A7A4A,#3A2F1A)", desc: "オーナーや旅人との交流" } },
+    left: { label: "Fine hotel", icon: "🛎️", grad: "linear-gradient(160deg,#3A3A5A,#1A1A2E)", img: "https://images.unsplash.com/photo-1746549855427-57e6da7040db?auto=format&fit=crop&w=800&q=80", desc: "上質でプライベートな滞在" },
+    right: { label: "Guesthouse", icon: "👋", grad: "linear-gradient(160deg,#8A7A4A,#3A2F1A)", img: "https://images.unsplash.com/photo-1758272133693-d2124dbe00de?auto=format&fit=crop&w=800&q=80", desc: "オーナーや旅人との交流" } },
   { key: "doNothingActive", question: "何もしない滞在？　アクティブな拠点？",
-    left: { label: "Do-nothing retreat", icon: "🧘", grad: "linear-gradient(160deg,#5C7C8C,#233842)", desc: "予定を入れず、ゆっくり" },
+    left: { label: "Do-nothing retreat", icon: "🧘", grad: "linear-gradient(160deg,#5C7C8C,#233842)", img: "https://images.unsplash.com/photo-1747074614397-5111f1bc0272?auto=format&fit=crop&w=800&q=80", desc: "予定を入れず、ゆっくり" },
     right: { label: "Active base", icon: "🏄", grad: "linear-gradient(160deg,#3B8C7A,#12332B)", desc: "観光・アクティビティの拠点" } },
   { key: "familyCouple", question: "家族・グループ向け？　カップル向け？",
     left: { label: "Family / Group", icon: "👨‍👩‍👧", grad: "linear-gradient(160deg,#D8A24A,#7A5A1A)", desc: "設備充実、みんなで楽しむ" },
@@ -57,13 +57,13 @@ const SUB_QUESTIONS = {
   nature: {
     subKey: "beachForest",
     question: "海派？　山・森派？",
-    left: { label: "Beach / Tropical", icon: "🏝️", grad: "linear-gradient(160deg,#2E8C8A,#0F3A38)", desc: "白砂ビーチ・椰子の木・水上コテージ" },
-    right: { label: "Forest / Mountain", icon: "🏔️", grad: "linear-gradient(160deg,#3E5C3E,#182818)", desc: "森・山小屋・渓谷の静けさ" },
+    left: { label: "Beach / Tropical", icon: "🏝️", grad: "linear-gradient(160deg,#2E8C8A,#0F3A38)", img: "https://images.unsplash.com/photo-1738762478614-6b6ef2d09355?auto=format&fit=crop&w=800&q=80", desc: "白砂ビーチ・椰子の木・水上コテージ" },
+    right: { label: "Forest / Mountain", icon: "🏔️", grad: "linear-gradient(160deg,#3E5C3E,#182818)", img: "https://images.unsplash.com/photo-1575307466001-43fd6a3cfb72?auto=format&fit=crop&w=800&q=80", desc: "森・山小屋・渓谷の静けさ" },
   },
   city: {
     subKey: "skylineHistoric",
     question: "夜景も刺激的に？　下町の風情を楽しむ？",
-    left: { label: "Skyline / Nightlife", icon: "🌃", grad: "linear-gradient(160deg,#2A2A4A,#101020)", desc: "高層ビル・夜景・繁華街の刺激" },
+    left: { label: "Skyline / Nightlife", icon: "🌃", grad: "linear-gradient(160deg,#2A2A4A,#101020)", img: "https://images.unsplash.com/photo-1628652463675-0fdec7294acd?auto=format&fit=crop&w=800&q=80", desc: "高層ビル・夜景・繁華街の刺激" },
     right: { label: "Historic / Local", icon: "🏘️", grad: "linear-gradient(160deg,#8A6A4A,#3A2A1A)", desc: "下町・古い街並み・地元感" },
   },
 };
@@ -77,6 +77,13 @@ function matchScore(profile, hotelVec) {
     if (hotelVec[k] !== undefined) sumDiff += Math.abs(profile[k] - hotelVec[k]);
   });
   return 1 - sumDiff / keys.length;
+}
+
+function cardBg(pole) {
+  if (pole.img) {
+    return `linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.7)), url('${pole.img}') center/cover no-repeat`;
+  }
+  return pole.grad;
 }
 
 function buildBookingUrl(hotelName, destLabel, checkin, checkout) {
@@ -269,13 +276,13 @@ export default function Home() {
             <p>気になる方をタップして選んでください。</p>
           </div>
           <div className="pairRow">
-            <div className="pairCard" style={{ background: currentAxis.left.grad }} onClick={() => chooseMain("left")}>
+            <div className="pairCard" style={{ background: cardBg(currentAxis.left) }} onClick={() => chooseMain("left")}>
               <div className="icon">{currentAxis.left.icon}</div>
               <h3>{currentAxis.left.label}</h3>
               <p>{currentAxis.left.desc}</p>
             </div>
             <div className="pairVs">vs</div>
-            <div className="pairCard" style={{ background: currentAxis.right.grad }} onClick={() => chooseMain("right")}>
+            <div className="pairCard" style={{ background: cardBg(currentAxis.right) }} onClick={() => chooseMain("right")}>
               <div className="icon">{currentAxis.right.icon}</div>
               <h3>{currentAxis.right.label}</h3>
               <p>{currentAxis.right.desc}</p>
@@ -297,13 +304,13 @@ export default function Home() {
             <p>気になる方をタップして選んでください。</p>
           </div>
           <div className="pairRow">
-            <div className="pairCard" style={{ background: currentSub.left.grad }} onClick={() => chooseSub("left")}>
+            <div className="pairCard" style={{ background: cardBg(currentSub.left) }} onClick={() => chooseSub("left")}>
               <div className="icon">{currentSub.left.icon}</div>
               <h3>{currentSub.left.label}</h3>
               <p>{currentSub.left.desc}</p>
             </div>
             <div className="pairVs">vs</div>
-            <div className="pairCard" style={{ background: currentSub.right.grad }} onClick={() => chooseSub("right")}>
+            <div className="pairCard" style={{ background: cardBg(currentSub.right) }} onClick={() => chooseSub("right")}>
               <div className="icon">{currentSub.right.icon}</div>
               <h3>{currentSub.right.label}</h3>
               <p>{currentSub.right.desc}</p>
